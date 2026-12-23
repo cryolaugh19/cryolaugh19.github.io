@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab — Cryolaugh's World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage console-unlocked hud-visible">
+
+<div class="subpage-wrap">
+    <nav class="subpage-nav" aria-label="Console Navigation">
+        <a href="index.html?console=1" class="hud-btn hud-btn--secondary">← CONSOLE</a>
+        <div class="subpage-nav-links">
+            <a href="logs.html">01 // LOGS</a>
+            <a href="visualizers.html">02 // VISUALIZERS</a>
+            <a href="lab.html" class="active">03 // LAB</a>
+        </div>
+    </nav>
+
+    <header class="subpage-hero">
+        <div class="subpage-hero-top">
+            <div>
+                <p class="subpage-eyebrow">MODULE 03 // PROJECTS JOURNAL AND DOCUMENTATION</p>
+                <h1 class="subpage-title">Lab</h1>
+                <p class="subpage-desc">
+                    MANUSCRIPTS, DRAFTS, AND NOTES
+                </p>
+            </div>
+            <button type="button" class="hud-btn hud-btn--primary" onclick="openLatestEntry()">
+                OPEN LATEST ENTRY
+            </button>
+        </div>
+    </header>
+
+
+    <!-- here is main content -->
+    <main class="subpage-grid">
+
+        <article class="entry-card entry-card--clickable" onclick="openLogModal(this)"
+            data-eyebrow="ENTRY // 004 · DEC 2026"
+            data-title="Electrophoresis Literature Review"
+            data-files="LitRev (1).pdf"
+            data-caption="Had to submit PoC and literature of design. A very simple read">
+            <p class="entry-meta">ENTRY // 004 · DEC 2026</p>
+            <h3>Electrophoresis Literature Review </h3>
+            <p>Wrote about the cool thing I made</p>
+            <span class="module-enter">[ VIEW ENTRY → ]</span>
+        </article>
+
+        <article class="entry-card entry-card--clickable" onclick="openLogModal(this)"
+            data-eyebrow="ENTRY // 003 · DEC 2026"
+            data-title="Invention"
+            data-files="patent.pdf"
+            data-caption="During my undergrad, I collaborated with the biotech department of my university to work on the circuitry of their project. Thankfully it was quite rewarding.">
+            <p class="entry-meta">ENTRY // 003 · DEC 2026</p>
+            <h3>Inventions </h3>
+            <p>Made something cool</p>
+            <span class="module-enter">[ VIEW ENTRY → ]</span>
+        </article>
+
+        <article class="entry-card entry-card--clickable" onclick="openLogModal(this)"
+            data-eyebrow="ENTRY // 002 · DEC 2026"
+            data-title="Solar technologies literature review"
+            data-files="Solar Energy Statistics for Potential Development and Future Application1.pdf"
+            data-caption="Wrote a literature review on solar technologies although I largely misinterpreted the topic. It still gave me good practice asto how to write literature reviews and how to cite sources.">
+            <p class="entry-meta">ENTRY // 002 · DEC 2026</p>
+            <h3>Solar technologies literature review </h3>
+            <p>Bachelor's literature review</p>
+            <span class="module-enter">[ VIEW ENTRY → ]</span>
+        </article>
+
+        <article class="entry-card entry-card--clickable" onclick="openLogModal(this)"
+            data-eyebrow="ENTRY // 001 · DEC 2026"
+            data-title="The Beginning"
+            data-files="fristpage.pdf"
+            data-caption="This was probably the first manuscript I wrote when I was in 9th. As you can see, there are multiple inaccuracies, but I like to keep it since it reminds me of my motivation to pursue research.">
+            <p class="entry-meta">ENTRY // 001 · DEC 2026</p>
+            <h3>The Beginning</h3>
+            <p>Juvenile research</p>
+            <span class="module-enter">[ VIEW ENTRY → ]</span>
+        </article>
+    </main>
+    <!-- here is end of content -->
+    <!-- duplicate an <article> block above inside <main> for more entries (supports comma-separated .jpg, .jpeg, .png, .gif, .pdf) -->
+
+</div>
+
+<!-- Flexible Lightbox Modal (Multiple Images, GIFs & PDFs) -->
+<div id="log-modal" class="dossier-modal" role="dialog" aria-modal="true" hidden>
+    <div class="dossier-modal-backdrop" onclick="closeLogModal()"></div>
+    <div class="dossier-modal-card log-modal-card">
+        <div class="dossier-modal-header">
+            <div>
+                <p id="log-modal-eyebrow" class="dossier-modal-eyebrow"></p>
+                <h2 id="log-modal-title"></h2>
+            </div>
+            <button type="button" class="dossier-close-btn" onclick="closeLogModal()" aria-label="Close entry">&times;</button>
+        </div>
+
+        <div class="log-modal-body">
+            <div id="log-modal-media" class="log-modal-media"></div>
+            <p id="log-modal-caption" class="log-modal-caption"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function openLatestEntry() {
+        const latestCard = document.querySelector(".subpage-grid .entry-card--clickable");
+        if (!latestCard) return;
+
+        if (typeof openLogModal === "function") {
+            openLogModal(latestCard);
+        } else {
+            latestCard.click();
+        }
+    }
+    
+    function openLogModal(card) {
+        const modal = document.getElementById("log-modal");
+        const rawFiles = card.dataset.files || card.dataset.file || card.dataset.img || "";
+        const files = rawFiles.split(",").map((s) => s.trim()).filter(Boolean);
+        const title = card.dataset.title || "";
+
+        document.getElementById("log-modal-eyebrow").textContent = card.dataset.eyebrow || "";
+        document.getElementById("log-modal-title").textContent = title;
+        document.getElementById("log-modal-caption").textContent = card.dataset.caption || "";
+
+        const mediaWrap = document.getElementById("log-modal-media");
+        mediaWrap.innerHTML = "";
+
+        files.forEach((src) => {
+            if (/\.pdf(\?|#|$)/i.test(src)) {
+                const iframe = document.createElement("iframe");
+                iframe.src = src;
+                iframe.title = `${title} PDF`;
+                iframe.className = "log-modal-pdf";
+                mediaWrap.appendChild(iframe);
+            } else {
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = title;
+                img.className = "log-modal-img";
+                mediaWrap.appendChild(img);
+            }
+        });
+
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLogModal() {
+        const modal = document.getElementById("log-modal");
+        if (!modal) return;
+        const mediaWrap = document.getElementById("log-modal-media");
+        if (mediaWrap) mediaWrap.innerHTML = "";
+        modal.hidden = true;
+        document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLogModal();
+    });
+</script>
+
+</body>
+</html>

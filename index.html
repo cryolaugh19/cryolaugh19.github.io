@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryolaugh's World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="console-locked">
+
+    <!-- Side Menu Toggle (3 horizontal dashes) -->
+<button type="button" id="hud-menu-toggle" class="hud-menu-toggle" onclick="toggleHudMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="hud-side-drawer">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+<!-- Backdrop -->
+<div id="hud-menu-backdrop" class="hud-menu-backdrop" onclick="closeHudMenu()" hidden></div>
+
+<!-- Slide-out Drawer -->
+<aside id="hud-side-drawer" class="hud-side-drawer" aria-label="Navigation menu" hidden>
+    <div class="hud-drawer-header">
+        <div>
+            <p class="hud-drawer-eyebrow">CRYOLAUGH // NAV</p>
+            <h2 class="hud-drawer-title">Menu</h2>
+        </div>
+        <button type="button" class="dossier-close-btn" onclick="closeHudMenu()" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="hud-drawer-nav">
+        <a href="logs.html" class="hud-drawer-link">
+            <span>01 //</span> Logs
+        </a>
+        <a href="visualizers.html" class="hud-drawer-link">
+            <span>02 //</span> Visualizers
+        </a>
+        <a href="lab.html" class="hud-drawer-link">
+            <span>03 //</span> Lab
+        </a>
+        <button type="button" class="hud-drawer-link hud-drawer-btn" onclick="jumpToSection('portfolio-section')">
+            <span>04 //</span> Portfolio
+        </button>
+    </nav>
+
+    <div class="hud-drawer-section">
+        <p class="hud-drawer-label">CONTACT // COMMS</p>
+        <a href="mailto:syedanas1904@gmail.com" class="hud-drawer-contact">syedanas1904@gmail.com</a>
+        <a href="tel:+918197602624" class="hud-drawer-contact">+91 81976 02624</a>
+        <a href="https://www.linkedin.com/in/syed-anas-17667b149/" target="_blank" rel="noopener noreferrer" class="hud-drawer-contact">LinkedIn ↗</a>
+        <a href="https://biosynnovation.com" target="_blank" rel="noopener noreferrer" class="hud-drawer-contact">Biosynnovation Technologies ↗</a>
+    </div>
+</aside>
+
+<h1 class="name-header" id="name-header">Syed Anas</h1>
+<p id="scroll-prompt" class="scroll-prompt">[Please scroll].</p>
+
+<div class="door-container" id="door-container">
+    <p class="door-welcome" onclick="openDoor()">WELCOME</p>
+    <img src="pixel-door.png" alt="Enter" class="pixel-door" onclick="openDoor()">
+    <button type="button" class="door-hint" onclick="openDoor()">click here</button>
+</div>
+
+<header class="intro-container" id="intro-container">
+    <div class="intro-content">
+        <!-- Satellite ANAS banner directly under your name -->
+        <div class="name-banner-wrap">
+            <img src="nameheader.jpeg" alt="ANAS satellite landform collage" class="name-banner-img">
+        </div>
+
+        <!-- Typewriter text on the left, red-sphere portrait on the right -->
+        <div class="intro-hero-split">
+            <div class="intro-text-col">
+                <p id="intro-typewriter"></p>
+            </div>
+
+            <div class="intro-photo-frame">
+                <img src="frontimage.jpeg" alt="Syed Anas" class="intro-front-img">
+            </div>
+        </div>
+    </div>
+</header>
+
+<p id="scroll-again-prompt" class="scroll-prompt scroll-again-prompt">[scroll again]</p>
+
+<div class="console-spacer" aria-hidden="true"></div>
+
+<h1 id="terminal-text">Research &amp; Discovery console</h1>
+
+<main class="grid-container">
+    <a href="logs.html" class="module module-link">
+        <h2>Logs</h2>
+        <p>Reflections</p>
+        <span class="module-enter">[ OPEN LOGS → ]</span>
+    </a>
+    <a href="visualizers.html" class="module module-link">
+        <h2>Visualizers</h2>
+        <p>Artsy stuff</p>
+        <span class="module-enter">[ OPEN VISUALIZERS → ]</span>
+    </a>
+    <a href="lab.html" class="module module-link">
+        <h2>Lab</h2>
+        <p>Projects journal and documentation</p>
+        <span class="module-enter">[ OPEN LAB → ]</span>
+    </a>
+</main>
+
+<section class="portfolio-section" id="portfolio-section" aria-label="Portfolio">
+    <div class="portfolio-heading-row">
+        <h2 class="portfolio-heading">Portfolio</h2>
+        <span class="portfolio-tag">DOC // P.01–02</span>
+    </div>
+
+    <div class="portfolio-bench">
+        <button type="button" class="dossier-thumb" onclick="openDossierModal('summary')" aria-label="View dossier summary">
+            <div class="dossier-sheet">
+                <div class="dossier-sheet-top">
+                    <span class="dossier-avatar" aria-hidden="true">SA</span>
+                    <div class="dossier-lines">
+                        <span class="dossier-name">SYED ANAS</span>
+                        <span class="dossier-sub">RESEARCH PROFILE</span>
+                    </div>
+                </div>
+                <div class="dossier-columns">
+                    <div class="dossier-col-left">
+                        <span class="bar-accent"></span>
+                        <span></span>
+                        <span></span>
+                        <span class="bar-short"></span>
+                        <span class="bar-accent"></span>
+                        <span></span>
+                    </div>
+                    <div class="dossier-col-right">
+                        <span class="bar-title"></span>
+                        <span></span>
+                        <span></span>
+                        <span class="bar-short"></span>
+                        <span class="bar-title"></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            <span class="dossier-caption">[ VIEW DOSSIER ]</span>
+        </button>
+
+        <div class="portfolio-meta">
+            <p class="meta-line"><span>DOC</span> // RESEARCH-PROFILE</p>
+            <p class="meta-line"><span>PAGES</span> // 2 · REV DEC-2026</p>
+            <p class="meta-line"><span>ACADEMIC</span> // JAIN UNIV. (M.SC. ASTROPHYSICS)</p>
+            <p class="meta-line"><span>VENTURE</span> // BIOSYNNOVATION (CO-FOUNDER / COO)</p>
+
+            <div class="portfolio-actions">
+                <button type="button" class="hud-btn hud-btn--primary" onclick="openDossierModal('pdf')">
+                    <span class="hud-btn__icon">⤢</span> EXPAND SHEET
+                </button>
+                <a class="hud-btn hud-btn--secondary" href="SyedAnasResearchprofile1%20(1)%20(1).pdf" download="SyedAnasResearchprofile.pdf">
+                    <span class="hud-btn__icon">↓</span> DOWNLOAD PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bottom-triptych" id="bottom-triptych" aria-label="Visual interludes">
+    <figure class="triptych-card">
+        <img src="epiccomic.jpeg" alt="Astronaut comic panel in deep space" class="triptych-img">
+    </figure>
+
+    <figure class="triptych-card triptych-card--center">
+        <img src="expectations.jpeg" alt="Pixel art castle beneath expectations text" class="triptych-img triptych-img--pixel">
+    </figure>
+
+    <figure class="triptych-card">
+        <img src="helixnebula.jpeg" alt="Helix Nebula deep space imagery" class="triptych-img">
+    </figure>
+</section>
+
+<footer class="console-footer" id="console-footer" aria-label="Footer">
+    <div class="console-footer-links">
+        <a href="https://www.linkedin.com/in/syed-anas-17667b149/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="mailto:syedanas1904@gmail.com">syedanas1904@gmail.com</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="tel:+918197602624">+91 81976 02624</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://biosynnovation.com" target="_blank" rel="noopener noreferrer">BIOSYNNOVATION TECHNOLOGIES</a>
+    </div>
+
+    <div class="console-footer-end">
+        <span>-END OF PAGE-</span>
+        <button type="button" class="footer-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ TOP</button>
+    </div>
+</footer>
+
+<div id="dossier-modal" class="dossier-modal" role="dialog" aria-modal="true" aria-labelledby="dossier-modal-title" hidden>
+    <div class="dossier-modal-backdrop" onclick="closeDossierModal()"></div>
+    <div class="dossier-modal-card" id="dossier-modal-card">
+        <div class="dossier-modal-header">
+            <div>
+                <p class="dossier-modal-eyebrow">DOC // RESEARCH-PROFILE</p>
+                <h2 id="dossier-modal-title">Syed Anas — Research Profile</h2>
+            </div>
+            <button type="button" class="dossier-close-btn" onclick="closeDossierModal()" aria-label="Close dossier">&times;</button>
+        </div>
+
+        <div id="dossier-view-summary" class="dossier-modal-grid">
+            <div>
+                <h3>Education</h3>
+                <p><strong>2025 – 2027:</strong> M.Sc. Physics (Astrophysics), Jain University School of Sciences</p>
+                <p><strong>2021 – 2024:</strong> B.Sc. Renewable Energy, Physics, Computer Sciences, Jain University School of Sciences</p>
+
+                <h3>Experience</h3>
+                <p><strong>Mar 2025 – Current:</strong> Biosynnovation Technologies — Co-Founder / Chief Operations Officer</p>
+                <p><strong>Apr 2025 – Jul 2025:</strong> Atlanta Elevators (1) Private Limited — Lift Engineer</p>
+                <p><strong>Mar 2022 – Apr 2024:</strong> Neoperk Technologies Private Limited — Operations Research</p>
+            </div>
+
+            <div>
+                <h3>Expertise</h3>
+                <p>Photovoltaics · Circuit Design &amp; Assembly · Cyclic Voltammetry &amp; GCD Studies · Python · Astrophysics Research · Instrumentation &amp; Structural Engineering</p>
+
+                <h3>Languages</h3>
+                <p>English · Hindi · Arabic · Urdu · Kannada</p>
+
+                <h3>Note</h3>
+                <p>Full manuscripts, project drafts, and references are filed in <strong>Lab</strong> or inside the downloadable PDF.</p>
+            </div>
+        </div>
+
+        <div id="dossier-view-pdf" class="dossier-pdf-frame-wrap" hidden>
+            <iframe
+                id="dossier-pdf-frame"
+                src="SyedAnasResearchprofile1%20(1)%20(1).pdf#view=FitH"
+                title="Syed Anas Research Profile PDF"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="dossier-modal-footer">
+            <a class="hud-btn hud-btn--secondary" href="SyedAnasResearchprofile1%20(1)%20(1).pdf" download="SyedAnasResearchprofile.pdf">
+                <span class="hud-btn__icon">↓</span> DOWNLOAD PDF
+            </a>
+        </div>
+    </div>
+</div>
+
+<button type="button" id="skip-intro-btn" class="skip-btn is-hidden" onclick="skipAllTransitions()">
+    Skip intro &rarr;
+</button>
+
+<script>
+    const introLines = [
+        "A brief introduction about me-",
+        "My name is Syed Anas, and I am a passionate researcher and innovator. During the creation of this website, I am currently in my final year of my master's degree in physics while I'm specialising in astrophysics. So for reference, I'll just timestamp today as December 2026 haha.",
+        "Apart from that, I'm keenly interested in the subjects of astronomy, astrophysics, material sciences, electronics, and matters of theoretical physics. I like to paint sometimes, I write manuscripts, a bit of poetry, a bit of reading, a little engineering and modelling here and there, and honestly any random thing that would maybe interest me. I've got my startup under the biotech sector, where we manufacture lab instruments with our own tweaks so it would make me really happy if you checked that out.",
+        "In this website, I intend to share snippets of my life as an effort to document my journey, and share my professional experiences. So welcome to you and thank you for taking an interest in me :)"
+    ];
+
+    const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$";
+    const activeScrambles = new WeakMap();
+
+    let doorOpened = false;
+    let doorOpenedAt = 0;
+    let introStarted = false;
+    let introRevealed = false;
+    let introComplete = false;
+    let consoleStageUnlocked = false;
+    let consoleRevealed = false;
+    let gridRevealed = false;
+    let consoleComplete = false;
+    let portfolioRevealed = false;
+    let typewriterTimer = null;
+    let scrollAgainTimer = null;
+
+    function resetIntroPhoto() {
+        const photoFrame = document.querySelector(".intro-photo-frame");
+        if (photoFrame) photoFrame.classList.remove("is-revealed");
+    }
+
+    function revealIntroPhoto() {
+        const photoFrame = document.querySelector(".intro-photo-frame");
+        if (!photoFrame) return;
+        requestAnimationFrame(() => {
+            photoFrame.classList.add("is-revealed");
+        });
+    }
+
+    function hideScrollPrompt() {
+        const prompt = document.getElementById("scroll-prompt");
+        if (!prompt) return;
+        prompt.style.opacity = "0";
+        prompt.classList.remove("is-visible");
+    }
+
+    function showScrollAgainPrompt() {
+        if (portfolioRevealed) return;
+        const again = document.getElementById("scroll-again-prompt");
+        if (!again) return;
+        again.style.display = "block";
+        requestAnimationFrame(() => {
+            if (portfolioRevealed) return;
+            again.style.opacity = "1";
+            again.classList.add("is-visible");
+        });
+    }
+
+    function hideScrollAgainPrompt() {
+        if (scrollAgainTimer) {
+            clearTimeout(scrollAgainTimer);
+            scrollAgainTimer = null;
+        }
+        const again = document.getElementById("scroll-again-prompt");
+        if (!again) return;
+        again.style.opacity = "0";
+        again.classList.remove("is-visible");
+        again.style.display = "none";
+    }
+
+    function revealGridModules() {
+        if (gridRevealed) return;
+        gridRevealed = true;
+
+        const grid = document.querySelector(".grid-container");
+        if (grid) {
+            grid.style.display = "grid";
+            requestAnimationFrame(() => {
+                grid.classList.add("modules-visible");
+            });
+        }
+
+        if (scrollAgainTimer) clearTimeout(scrollAgainTimer);
+        scrollAgainTimer = setTimeout(() => {
+            scrollAgainTimer = null;
+            consoleComplete = true;
+            if (!portfolioRevealed) {
+                showScrollAgainPrompt();
+            }
+        }, 850);
+    }
+
+    function revealPortfolioStage() {
+        if (portfolioRevealed) return;
+        portfolioRevealed = true;
+
+        hideScrollAgainPrompt();
+        document.body.classList.add("portfolio-stage-unlocked");
+
+        const portfolio = document.getElementById("portfolio-section");
+        if (!portfolio) return;
+
+        portfolio.style.display = "block";
+        requestAnimationFrame(() => {
+            portfolio.classList.add("portfolio-visible");
+        });
+    }
+
+    function scrambleText(el, finalText, { speed = 30, step = 1 / 3, onComplete = null } = {}) {
+        if (!el) return;
+        const prev = activeScrambles.get(el);
+        if (prev) clearInterval(prev);
+
+        let iterations = 0;
+        const interval = setInterval(() => {
+            el.textContent = finalText
+                .split("")
+                .map((char, index) => {
+                    if (char === " ") return " ";
+                    if (index < iterations) return finalText[index];
+                    return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+                })
+                .join("");
+
+            if (iterations >= finalText.length) {
+                clearInterval(interval);
+                activeScrambles.delete(el);
+                if (typeof onComplete === "function") onComplete();
+            }
+            iterations += step;
+        }, speed);
+
+        activeScrambles.set(el, interval);
+    }
+
+    function revealConsoleStage() {
+        if (consoleRevealed) return;
+        consoleStageUnlocked = true;
+        consoleRevealed = true;
+
+        hideScrollAgainPrompt();
+        document.body.classList.add("console-stage-unlocked");
+
+        const spacer = document.querySelector(".console-spacer");
+        const terminalEl = document.getElementById("terminal-text");
+        const grid = document.querySelector(".grid-container");
+        const skipBtn = document.getElementById("skip-intro-btn");
+
+        if (skipBtn) skipBtn.classList.add("is-hidden");
+        if (spacer) spacer.style.display = "block";
+        if (grid) grid.style.display = "grid";
+        if (!terminalEl) return;
+
+        terminalEl.style.display = "block";
+        terminalEl.style.opacity = "1";
+        terminalEl.classList.add("is-visible");
+        scrambleText(terminalEl, "Research & Discovery console", {
+            speed: 30,
+            step: 1 / 3,
+            onComplete: revealGridModules
+        });
+    }
+
+    function typeIntroBio(speed = 4) {
+        if (introStarted) return;
+        introStarted = true;
+        resetIntroPhoto();
+
+        const target = document.getElementById("intro-typewriter");
+        if (!target) return;
+
+        target.textContent = "";
+        target.classList.remove("done");
+
+        let lineIndex = 0;
+        let charIndex = 0;
+        let currentSpan = document.createElement("span");
+        target.appendChild(currentSpan);
+
+        function step() {
+            const line = introLines[lineIndex];
+            if (charIndex < line.length) {
+                currentSpan.textContent += line[charIndex];
+                charIndex++;
+                typewriterTimer = setTimeout(step, speed);
+            } else if (lineIndex < introLines.length - 1) {
+                lineIndex++;
+                charIndex = 0;
+                currentSpan = document.createElement("span");
+                target.appendChild(currentSpan);
+                typewriterTimer = setTimeout(step, speed * 5);
+            } else {
+                typewriterTimer = null;
+                target.classList.add("done");
+                introComplete = true;
+                revealIntroPhoto();
+
+                const skipBtn = document.getElementById("skip-intro-btn");
+                if (skipBtn) skipBtn.classList.add("is-hidden");
+
+                showScrollAgainPrompt();
+            }
+        }
+        step();
+    }
+
+    function revealIntro() {
+        if (introRevealed) return;
+        introRevealed = true;
+        hideScrollPrompt();
+        resetIntroPhoto();
+
+        const skipBtn = document.getElementById("skip-intro-btn");
+        if (skipBtn && !introComplete) {
+            skipBtn.classList.remove("is-hidden");
+        }
+
+        const box = document.querySelector(".intro-content");
+        if (!box) return;
+
+        box.classList.remove("box-open");
+        void box.offsetHeight;
+
+        let typed = false;
+        const startTyping = () => {
+            if (typed) return;
+            typed = true;
+            typeIntroBio(4);
+        };
+
+        box.addEventListener("transitionend", (e) => {
+            if (e.propertyName === "clip-path" || e.propertyName === "transform") {
+                startTyping();
+            }
+        }, { once: true });
+
+        setTimeout(startTyping, 340);
+        requestAnimationFrame(() => box.classList.add("box-open"));
+    }
+
+    function onConsoleScroll() {
+        if (!doorOpened) return;
+        if (performance.now() - doorOpenedAt < 250) return;
+
+        if (!introRevealed && window.scrollY > 20) {
+            revealIntro();
+            return;
+        }
+
+        if (introComplete && !consoleRevealed && window.scrollY > 40) {
+            revealConsoleStage();
+            return;
+        }
+
+        if (consoleComplete && !portfolioRevealed) {
+            revealPortfolioStage();
+        }
+    }
+
+    function onConsoleInput(e) {
+        if (!doorOpened) return;
+        if (performance.now() - doorOpenedAt < 250) return;
+        if (e && e.type === "wheel" && e.deltaY <= 0) return;
+
+        if (!introRevealed) {
+            revealIntro();
+            return;
+        }
+
+        if (introComplete && !consoleRevealed) {
+            revealConsoleStage();
+            return;
+        }
+
+        if (consoleComplete && !portfolioRevealed) {
+            revealPortfolioStage();
+        }
+    }
+
+    function bindScrollListeners() {
+        window.addEventListener("scroll", onConsoleScroll, { passive: true });
+        window.addEventListener("wheel", onConsoleInput, { passive: true });
+        window.addEventListener("touchmove", onConsoleInput, { passive: true });
+    }
+
+    function openDoor() {
+        if (doorOpened) return;
+        doorOpened = true;
+        doorOpenedAt = performance.now();
+        resetIntroPhoto();
+
+        const door = document.getElementById("door-container");
+        const nameEl = document.querySelector(".name-header");
+        const prompt = document.getElementById("scroll-prompt");
+        const again = document.getElementById("scroll-again-prompt");
+        const intro = document.getElementById("intro-container");
+        const skipBtn = document.getElementById("skip-intro-btn");
+
+        document.body.classList.remove("console-locked", "console-stage-unlocked", "portfolio-stage-unlocked");
+        document.body.classList.add("console-unlocked");
+
+        if (door) door.style.display = "none";
+        if (skipBtn) skipBtn.classList.add("is-hidden");
+        if (again) {
+            again.style.opacity = "0";
+            again.classList.remove("is-visible");
+            again.style.display = "none";
+        }
+
+        if (prompt) {
+            prompt.style.display = "block";
+            prompt.style.opacity = "0";
+            prompt.classList.remove("is-visible");
+        }
+
+        if (nameEl) {
+            nameEl.style.display = "block";
+            nameEl.style.opacity = "1";
+            nameEl.classList.add("is-visible");
+            scrambleText(nameEl, "Syed Anas", { speed: 30, step: 1 / 3 });
+
+            setTimeout(() => {
+                if (prompt && !introRevealed) {
+                    prompt.style.display = "block";
+                    prompt.style.opacity = "1";
+                    prompt.classList.add("is-visible");
+                }
+            }, 950);
+        }
+
+        if (intro) intro.style.display = "flex";
+
+        requestAnimationFrame(() => {
+            document.body.classList.add("hud-visible");
+        });
+
+        bindScrollListeners();
+    }
+
+    function skipAllTransitions() {
+        const skipBtn = document.getElementById("skip-intro-btn");
+
+        if (consoleRevealed) {
+            if (skipBtn) skipBtn.classList.add("is-hidden");
+            return;
+        }
+
+        if (typewriterTimer) {
+            clearTimeout(typewriterTimer);
+            typewriterTimer = null;
+        }
+
+        const door = document.getElementById("door-container");
+        const nameEl = document.querySelector(".name-header");
+        const prompt = document.getElementById("scroll-prompt");
+        const intro = document.getElementById("intro-container");
+        const box = document.querySelector(".intro-content");
+        const target = document.getElementById("intro-typewriter");
+
+        doorOpened = true;
+        introStarted = true;
+        introRevealed = true;
+        introComplete = true;
+
+        if (nameEl && activeScrambles.has(nameEl)) {
+            clearInterval(activeScrambles.get(nameEl));
+            activeScrambles.delete(nameEl);
+        }
+
+        document.body.classList.remove("console-locked", "console-stage-unlocked", "portfolio-stage-unlocked");
+        document.body.classList.add("console-unlocked", "hud-visible");
+
+        if (door) door.style.display = "none";
+        if (prompt) {
+            prompt.style.opacity = "0";
+            prompt.classList.remove("is-visible");
+            prompt.style.display = "none";
+        }
+
+        if (nameEl) {
+            nameEl.style.display = "block";
+            nameEl.style.opacity = "1";
+            nameEl.classList.add("is-visible");
+            nameEl.textContent = "Syed Anas";
+        }
+
+        if (intro) intro.style.display = "flex";
+        if (box) {
+            box.style.transition = "none";
+            box.classList.add("box-open");
+        }
+
+        if (target) {
+            target.textContent = "";
+            introLines.forEach((line) => {
+                const span = document.createElement("span");
+                span.textContent = line;
+                target.appendChild(span);
+            });
+            target.classList.add("done");
+        }
+        revealIntroPhoto();
+
+        if (skipBtn) skipBtn.classList.add("is-hidden");
+        showScrollAgainPrompt();
+        bindScrollListeners();
+    }
+
+function restoreFullConsole() {
+    if (typewriterTimer) {
+        clearTimeout(typewriterTimer);
+        typewriterTimer = null;
+    }
+    hideScrollAgainPrompt();
+
+    doorOpened = true;
+    introStarted = true;
+    introRevealed = true;
+    introComplete = true;
+    consoleStageUnlocked = true;
+    consoleRevealed = true;
+    gridRevealed = true;
+    consoleComplete = true;
+    portfolioRevealed = true;
+
+    sessionStorage.setItem("cryolaugh_console_unlocked", "1");
+
+    document.body.classList.remove("console-locked");
+    document.body.classList.add(
+        "console-unlocked",
+        "hud-visible",
+        "console-stage-unlocked",
+        "portfolio-stage-unlocked"
+    );
+
+    const door = document.getElementById("door-container");
+    const prompt = document.getElementById("scroll-prompt");
+    const skipBtn = document.getElementById("skip-intro-btn");
+    const nameEl = document.querySelector(".name-header");
+    const intro = document.getElementById("intro-container");
+    const box = document.querySelector(".intro-content");
+    const target = document.getElementById("intro-typewriter");
+    const spacer = document.querySelector(".console-spacer");
+    const terminalEl = document.getElementById("terminal-text");
+    const grid = document.querySelector(".grid-container");
+    const portfolio = document.getElementById("portfolio-section");
+
+    if (door) door.style.display = "none";
+    if (prompt) {
+        prompt.style.opacity = "0";
+        prompt.classList.remove("is-visible");
+        prompt.style.display = "none";
+    }
+    if (skipBtn) skipBtn.classList.add("is-hidden");
+
+    if (nameEl) {
+        nameEl.style.display = "block";
+        nameEl.style.opacity = "1";
+        nameEl.classList.add("is-visible");
+        nameEl.textContent = "Syed Anas";
+    }
+
+    if (intro) intro.style.display = "flex";
+    if (box) {
+        box.style.transition = "none";
+        box.classList.add("box-open");
+    }
+
+    if (target) {
+        target.textContent = "";
+        introLines.forEach((line) => {
+            const span = document.createElement("span");
+            span.textContent = line;
+            target.appendChild(span);
+        });
+        target.classList.add("done");
+    }
+    revealIntroPhoto();
+
+    if (spacer) spacer.style.display = "block";
+    if (terminalEl) {
+        terminalEl.style.display = "block";
+        terminalEl.style.opacity = "1";
+        terminalEl.classList.add("is-visible");
+        terminalEl.textContent = "Research & Discovery console";
+    }
+
+    if (grid) {
+        grid.style.display = "grid";
+        grid.classList.add("modules-visible");
+    }
+
+    if (portfolio) {
+        portfolio.style.display = "block";
+        portfolio.classList.add("portfolio-visible");
+    }
+
+    bindScrollListeners();
+}
+
+    function openDossierModal(mode = "summary") {
+        const modal = document.getElementById("dossier-modal");
+        const card = document.getElementById("dossier-modal-card");
+        const summaryView = document.getElementById("dossier-view-summary");
+        const pdfView = document.getElementById("dossier-view-pdf");
+        if (!modal || !card || !summaryView || !pdfView) return;
+
+        if (mode === "pdf") {
+            card.classList.add("dossier-modal-card--pdf");
+            summaryView.hidden = true;
+            summaryView.style.display = "none";
+            pdfView.hidden = false;
+            pdfView.style.display = "block";
+        } else {
+            card.classList.remove("dossier-modal-card--pdf");
+            summaryView.hidden = false;
+            summaryView.style.display = "grid";
+            pdfView.hidden = true;
+            pdfView.style.display = "none";
+        }
+
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeDossierModal() {
+        const modal = document.getElementById("dossier-modal");
+        if (!modal) return;
+        modal.hidden = true;
+        document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDossierModal();
+    });
+
+    const originalOpenDoor = openDoor;
+openDoor = function () {
+    sessionStorage.setItem("cryolaugh_console_unlocked", "1");
+    originalOpenDoor();
+};
+
+function checkConsoleRestore() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("console") === "1" || sessionStorage.getItem("cryolaugh_console_unlocked") === "1") {
+        restoreFullConsole();
+    }
+}
+
+window.addEventListener("DOMContentLoaded", checkConsoleRestore);
+window.addEventListener("pageshow", (event) => {
+    if (event.persisted) checkConsoleRestore();
+});
+
+function toggleHudMenu() {
+        const drawer = document.getElementById("hud-side-drawer");
+        if (!drawer) return;
+        if (drawer.classList.contains("is-open")) {
+            closeHudMenu();
+        } else {
+            openHudMenu();
+        }
+    }
+
+    function openHudMenu() {
+        const drawer = document.getElementById("hud-side-drawer");
+        const backdrop = document.getElementById("hud-menu-backdrop");
+        const toggle = document.getElementById("hud-menu-toggle");
+        if (!drawer || !backdrop || !toggle) return;
+
+        drawer.hidden = false;
+        backdrop.hidden = false;
+        requestAnimationFrame(() => {
+            drawer.classList.add("is-open");
+            backdrop.classList.add("is-open");
+        });
+        toggle.classList.add("is-open");
+        toggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeHudMenu() {
+        const drawer = document.getElementById("hud-side-drawer");
+        const backdrop = document.getElementById("hud-menu-backdrop");
+        const toggle = document.getElementById("hud-menu-toggle");
+        if (!drawer || !backdrop || !toggle) return;
+
+        drawer.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        toggle.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+
+        setTimeout(() => {
+            if (!drawer.classList.contains("is-open")) {
+                drawer.hidden = true;
+                backdrop.hidden = true;
+            }
+        }, 280);
+    }
+
+    function jumpToSection(id) {
+        closeHudMenu();
+        if (id === "portfolio-section" && typeof revealPortfolioStage === "function") {
+            if (!consoleRevealed && typeof revealConsoleStage === "function") revealConsoleStage();
+            revealPortfolioStage();
+        }
+        setTimeout(() => {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeHudMenu();
+    });
+    
+</script>
+
+</body>
+</html>
