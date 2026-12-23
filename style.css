@@ -1499,3 +1499,70 @@ body,
   flex: 0 0 auto;
   margin-left: auto;
 }
+
+/* Mobile frame shrink & clip override */
+@media (max-width: 768px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .hud-frame,
+  .entry-card,
+  .modal,
+  .modal-content,
+  .drawer,
+  .panel,
+  [class*="modal"],
+  [class*="frame"],
+  [class*="card"] {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100dvw - 16px) !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  .hud-frame *,
+  .entry-card *,
+  .modal *,
+  [class*="frame"] *,
+  [class*="card"] * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .entry-header {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .entry-header h1,
+  .entry-header h2,
+  .entry-header h3,
+  .entry-header span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+    font-size: clamp(0.95rem, 4vw, 1.25rem) !important;
+  }
+
+  .entry-close,
+  .modal-close,
+  [class*="close"] {
+    flex: 0 0 auto !important;
+    position: static !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
