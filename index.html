@@ -232,8 +232,8 @@
         </div>
 
         <div id="dossier-view-pdf" class="dossier-pdf-frame-wrap" hidden>
-            <div class="pdf-canvas-frame" data-pdf="SyedAnasResearchprofile1 (1) (1).pdf">
-                <canvas class="pdf-canvas"></canvas>
+            <div class="pdf-canvas-frame" data-pdf="SyedAnasResearchprofile1 (1) (1).pdf" data-mode="single">
+                <div class="pdf-pages"></div>
             </div>
             <a class="hud-btn hud-btn--secondary" href="SyedAnasResearchprofile1%20(1)%20(1).pdf" target="_blank" rel="noopener">
                 Open Raw PDF
@@ -774,8 +774,15 @@ function restoreFullConsole() {
         modal.hidden = false;
         document.body.style.overflow = "hidden";
 
-        if (mode === "pdf" && window.renderPdfFrames) {
-            window.renderPdfFrames(pdfView);
+        if (mode === "pdf") {
+            requestAnimationFrame(() => {
+                if (window.renderPdfFrames) {
+                    window.renderPdfFrames(pdfView);
+                } else {
+                    window.__pendingPdfRoots = window.__pendingPdfRoots || [];
+                    window.__pendingPdfRoots.push(pdfView);
+                }
+            });
         }
     }
 
@@ -878,28 +885,66 @@ function toggleHudMenu() {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 
-  window.renderPdfFrames = async function (root = document) {
+  async function renderSinglePage(pdf, pageNum, targetWidth, pagesWrap) {
+    const page = await pdf.getPage(pageNum);
+    const baseViewport = page.getViewport({ scale: 1 });
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const cssWidth = Math.max(targetWidth, 320);
+    const scale = (cssWidth / baseViewport.width) * Math.max(dpr, 2);
+    const viewport = page.getViewport({ scale });
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "pdf-canvas";
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+
+    const ctx = canvas.getContext("2d", { alpha: false });
+    await page.render({ canvasContext: ctx, viewport, intent: "display" }).promise;
+    pagesWrap.appendChild(canvas);
+  }
+
+  async function renderPdfFrames(root = document) {
     for (const frame of root.querySelectorAll(".pdf-canvas-frame")) {
-      if (frame.dataset.rendered === "true") continue;
-      const url = encodeURI(frame.dataset.pdf);
-      const canvas = frame.querySelector(".pdf-canvas");
-      if (!canvas || !url) continue;
+      const raw = frame.dataset.pdf;
+      if (!raw) continue;
 
-      const ctx = canvas.getContext("2d");
-      const pdf = await pdfjsLib.getDocument(url).promise;
-      const page = await pdf.getPage(1);
-      const width = frame.clientWidth || 360;
-      const unscaled = page.getViewport({ scale: 1 });
-      const viewport = page.getViewport({ scale: width / unscaled.width });
+      const pagesWrap = frame.querySelector(".pdf-pages") || frame;
+      const measuredWidth =
+        frame.clientWidth ||
+        frame.parentElement?.clientWidth ||
+        Math.min(window.innerWidth - 48, 900);
 
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      await page.render({ canvasContext: ctx, viewport }).promise;
-      frame.dataset.rendered = "true";
+      const renderKey = `${measuredWidth}|${Math.min(window.devicePixelRatio || 1, 3)}`;
+      if (frame.dataset.rendered === "true" && frame.dataset.renderKey === renderKey) {
+        continue;
+      }
+
+      try {
+        const pdf = await pdfjsLib.getDocument(encodeURI(raw)).promise;
+        const isSingle = frame.dataset.mode === "single";
+        const pageCount = isSingle ? 1 : pdf.numPages;
+
+        pagesWrap.innerHTML = "";
+        for (let p = 1; p <= pageCount; p++) {
+          await renderSinglePage(pdf, p, measuredWidth - 16, pagesWrap);
+        }
+
+        frame.dataset.rendered = "true";
+        frame.dataset.renderKey = renderKey;
+      } catch (err) {
+        pagesWrap.innerHTML = `<p class="entry-meta">PDF preview failed: ${String(err?.message || err)}</p>`;
+      }
     }
-  };
+  }
 
-  window.renderPdfFrames(document);
+  const pendingRoots = Array.isArray(window.__pendingPdfRoots) ? window.__pendingPdfRoots : [];
+  window.renderPdfFrames = renderPdfFrames;
+
+  for (const root of pendingRoots) {
+    await renderPdfFrames(root);
+  }
+  window.__pendingPdfRoots = [];
+  await renderPdfFrames(document);
 </script>
 
 </body>

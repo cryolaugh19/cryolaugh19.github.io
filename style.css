@@ -688,16 +688,27 @@ h2 {
 .pdf-canvas-frame {
     width: 100%;
     max-width: 100%;
-    overflow-x: auto;
+    max-height: 70vh;
+    overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     background: #0d111e;
     border-radius: 4px;
+    padding: 8px;
+}
+
+.pdf-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .pdf-canvas {
     display: block;
     width: 100%;
     height: auto;
+    background: #ffffff;
+    border-radius: 3px;
 }
 
 /* === TYPOGRAPHY & PROMPTS === */
