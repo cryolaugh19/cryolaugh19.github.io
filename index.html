@@ -232,12 +232,12 @@
         </div>
 
         <div id="dossier-view-pdf" class="dossier-pdf-frame-wrap" hidden>
-            <iframe
-                id="dossier-pdf-frame"
-                src="SyedAnasResearchprofile1%20(1)%20(1).pdf#view=FitH"
-                title="Syed Anas Research Profile PDF"
-                loading="lazy">
-            </iframe>
+            <div class="pdf-canvas-frame" data-pdf="SyedAnasResearchprofile1 (1) (1).pdf">
+                <canvas class="pdf-canvas"></canvas>
+            </div>
+            <a class="hud-btn hud-btn--secondary" href="SyedAnasResearchprofile1%20(1)%20(1).pdf" target="_blank" rel="noopener">
+                Open Raw PDF
+            </a>
         </div>
 
         <div class="dossier-modal-footer">
@@ -773,6 +773,10 @@ function restoreFullConsole() {
 
         modal.hidden = false;
         document.body.style.overflow = "hidden";
+
+        if (mode === "pdf" && window.renderPdfFrames) {
+            window.renderPdfFrames(pdfView);
+        }
     }
 
     function closeDossierModal() {
@@ -867,6 +871,35 @@ function toggleHudMenu() {
         if (e.key === "Escape") closeHudMenu();
     });
     
+</script>
+
+<script type="module">
+  import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+
+  window.renderPdfFrames = async function (root = document) {
+    for (const frame of root.querySelectorAll(".pdf-canvas-frame")) {
+      if (frame.dataset.rendered === "true") continue;
+      const url = encodeURI(frame.dataset.pdf);
+      const canvas = frame.querySelector(".pdf-canvas");
+      if (!canvas || !url) continue;
+
+      const ctx = canvas.getContext("2d");
+      const pdf = await pdfjsLib.getDocument(url).promise;
+      const page = await pdf.getPage(1);
+      const width = frame.clientWidth || 360;
+      const unscaled = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: width / unscaled.width });
+
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      frame.dataset.rendered = "true";
+    }
+  };
+
+  window.renderPdfFrames(document);
 </script>
 
 </body>
